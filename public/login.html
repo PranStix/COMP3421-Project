@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - DormDelights</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <style>
+    .login-loader {
+      position: fixed;
+      inset: 0;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s;
+    }
+    .login-loader.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .login-loader svg {
+      width: 60px;
+      height: 60px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-loader" id="login-loader">
+    <svg viewBox="0 0 100 100">
+      <rect x="25" y="30" width="50" height="40" rx="5" fill="none" stroke="#f97316" stroke-width="3"/>
+      <path d="M40 45 L45 50 L50 45 M55 45 L60 50 L65 45 M45 55 Q55 50 65 55" fill="#f97316"/>
+    </svg>
+  </div>
+
+  <nav class="navbar visible">
+    <div class="nav-logo">
+      <svg viewBox="0 0 40 40">
+        <rect x="8" y="12" width="24" height="16" rx="3" fill="#f97316"/>
+        <path d="M14 18 L16 20 L18 18 M20 18 L22 20 L24 18 M16 22 Q20 20 24 22" fill="#FDFAF5"/>
+      </svg>
+      DormDelights
+    </div>
+    <ul class="nav-menu">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="recipes.html" class="nav-link">Recipes</a></li>
+      <li><a href="add.html" class="nav-link">Add Recipe</a></li>
+      <li><a href="make.html" class="nav-link">MAKE</a></li>
+      <li><a href="login.html" class="nav-link active">Login</a></li>
+    </ul>
+    <div class="nav-toggle">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <main class="form-container" style="margin-top: 6rem;">
+    <h2>Welcome Back!</h2>
+    <p style="text-align: center; color: #666; margin-bottom: 2rem;">Login to share your dorm recipes</p>
+    <form id="login-form">
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required placeholder="••••••••">
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn-primary" id="login-btn">
+          <span id="btn-text">Login</span>
+        </button>
+        <button type="button" class="btn-ghost" onclick="window.location.href='recipes.html'">Cancel</button>
+      </div>
+    </form>
+    <p style="text-align: center; margin-top: 2rem; color: #999;">
+      Don't have an account? <a href="add.html" style="color: var(--primary-color);">Register here</a>
+    </p>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2025 DormDelights. Made with ❤️ for students.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipes - DormDelights</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="loader">
+    <div class="loader-content">
+      <svg class="loader-logo" viewBox="0 0 100 100">
+        <rect x="20" y="30" width="60" height="40" rx="5" fill="none" stroke="#f97316" stroke-width="3"/>
+        <path d="M35 45 L40 50 L45 45 M50 45 L55 50 L60 45 M40 55 Q50 50 60 55" fill="#f97316"/>
+        <path d="M25 25 L75 25 M20 20 L25 25 M75 25 L80 20" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div class="loader-text">Loading DormDelights</div>
+      <div class="progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-logo">
+      <svg viewBox="0 0 40 40">
+        <rect x="8" y="12" width="24" height="16" rx="3" fill="#f97316"/>
+        <path d="M14 18 L16 20 L18 18 M20 18 L22 20 L24 18 M16 22 Q20 20 24 22" fill="#FDFAF5"/>
+      </svg>
+      DormDelights
+    </div>
+    <ul class="nav-menu">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="recipes.html" class="nav-link active">Recipes</a></li>
+      <li><a href="add.html" class="nav-link">Add Recipe</a></li>
+      <li><a href="make.html" class="nav-link">MAKE</a></li>
+      <li><a href="login.html" class="nav-link">Login</a></li>
+    </ul>
+    <div class="nav-toggle">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <div class="search-container">
+    <input type="text" class="search-input" id="search-input" placeholder="Search recipes, ingredients...">
+    <button class="search-btn" id="search-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.35-4.35"></path>
+      </svg>
+    </button>
+    <div class="search-suggestions" id="suggestions"></div>
+  </div>
+
+  <main id="content"></main>
+
+  <div class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <div class="modal-header">
+        <img src="" alt="" class="modal-image">
+        <div class="modal-title-section">
+          <h2 class="modal-title"></h2>
+          <div class="recipe-meta-modal"></div>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="recipe-section">
+          <h3><span class="section-icon">🥘</span> Ingredients</h3>
+          <ul class="ingredients-list"></ul>
+        </div>
+        <div class="recipe-section">
+          <h3><span class="section-icon">👨‍🍳</span> Instructions</h3>
+          <ol class="instructions-list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2025 DormDelights. Made with ❤️ for students.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      loadRecipes();
+    });
+  </script>
+</body>
+</html>

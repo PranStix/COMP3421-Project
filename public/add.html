@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Recipe - DormDelights</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar visible">
+    <div class="nav-logo">
+      <svg viewBox="0 0 40 40">
+        <rect x="8" y="12" width="24" height="16" rx="3" fill="#f97316"/>
+        <path d="M14 18 L16 20 L18 18 M20 18 L22 20 L24 18 M16 22 Q20 20 24 22" fill="#FDFAF5"/>
+      </svg>
+      DormDelights
+    </div>
+    <ul class="nav-menu">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="recipes.html" class="nav-link">Recipes</a></li>
+      <li><a href="add.html" class="nav-link active">Add Recipe</a></li>
+      <li><a href="make.html" class="nav-link">MAKE</a></li>
+      <li><a href="login.html" class="nav-link">Login</a></li>
+    </ul>
+    <div class="nav-toggle">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <main class="form-container" style="margin-top: 6rem;">
+    <h2>Add New Dorm Recipe</h2>
+    <form id="add-form">
+      <div class="form-group">
+        <label for="title">Recipe Name:</label>
+        <input type="text" id="title" name="title" required>
+      </div>
+      <div class="form-group">
+        <label for="cook_time">Cook Time (minutes):</label>
+        <input type="number" id="cook_time" name="cook_time" required>
+      </div>
+      <div class="form-group">
+        <label>Dietary Tags:</label>
+        <div class="checkbox-grid" id="dietary-tags"></div>
+      </div>
+      <div class="form-group">
+        <label>Equipment Available:</label>
+        <div class="checkbox-grid" id="equipment-tags"></div>
+      </div>
+      <div class="form-group">
+        <label for="ingredients">Ingredients (one per line):</label>
+        <textarea id="ingredients" name="ingredients" rows="5" required></textarea>
+      </div>
+      <div class="form-group">
+        <label for="instructions">Instructions (one step per line):</label>
+        <textarea id="instructions" name="instructions" rows="10" required></textarea>
+      </div>
+      <div class="form-group">
+        <label for="image">Upload Image:</label>
+        <input type="file" id="image" name="image" accept="image/*">
+        <div id="image-preview" style="margin-top: 1rem; display: none;"></div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Add Recipe</button>
+        <button type="button" class="btn-ghost" onclick="window.location.href='recipes.html'">Cancel</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2025 DormDelights. Made with ❤️ for students.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

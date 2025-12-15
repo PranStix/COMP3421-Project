@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cooking Mode - DormDelights</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="loader">
+    <div class="loader-content">
+      <svg class="loader-logo" viewBox="0 0 100 100">
+        <rect x="20" y="30" width="60" height="40" rx="5" fill="none" stroke="#f97316" stroke-width="3"/>
+        <path d="M35 45 L40 50 L45 45 M50 45 L55 50 L60 45 M40 55 Q50 50 60 55" fill="#f97316"/>
+        <path d="M25 25 L75 25 M20 20 L25 25 M75 25 L80 20" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div class="loader-text">Loading DormDelights</div>
+      <div class="progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-logo">
+      <svg viewBox="0 0 40 40">
+        <rect x="8" y="12" width="24" height="16" rx="3" fill="#f97316"/>
+        <path d="M14 18 L16 20 L18 18 M20 18 L22 20 L24 18 M16 22 Q20 20 24 22" fill="#FDFAF5"/>
+      </svg>
+      DormDelights
+    </div>
+    <ul class="nav-menu">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="recipes.html" class="nav-link">Recipes</a></li>
+      <li><a href="add.html" class="nav-link">Add Recipe</a></li>
+      <li><a href="make.html" class="nav-link active">MAKE</a></li>
+      <li><a href="login.html" class="nav-link">Login</a></li>
+    </ul>
+    <div class="nav-toggle">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <canvas id="particle-canvas"></canvas>
+
+  <main class="smooth-scroll" id="cooking-container" style="margin-top: 6rem; padding: 2rem; min-height: calc(100vh - 80px);">
+    <section style="max-width: 1200px; margin: 0 auto;">
+      <h2 class="section-title">👨‍🍳 Cooking Mode</h2>
+      <p style="text-align: center; margin-bottom: 3rem; color: var(--text-medium); font-size: 1.2rem;">
+        Select a recipe to start cooking with step-by-step guidance
+      </p>
+      
+      <div id="recipe-selector" class="recipe-grid"></div>
+      
+      <div id="step-by-step-mode" style="display: none;">
+        <div class="timer-widget">
+          <h4>⏱️ Timer</h4>
+          <div id="timer-display">00:00</div>
+          <input type="number" id="timer-input" placeholder="Minutes" min="1" max="180">
+          <button class="btn-primary" onclick="startTimer()">Start</button>
+          <button class="btn-ghost" onclick="stopTimer()">Stop</button>
+        </div>
+        <div id="step-content" style="margin-top: 2rem;"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <div class="modal-body">
+        <div class="modal-header">
+          <img src="" alt="" class="modal-image">
+          <div class="modal-title-section">
+            <h2 class="modal-title"></h2>
+            <div class="recipe-meta-modal"></div>
+          </div>
+        </div>
+        <div class="recipe-section">
+          <h3><span class="section-icon">🥘</span> Ingredients</h3>
+          <ul class="ingredients-list"></ul>
+        </div>
+        <div class="recipe-section">
+          <h3><span class="section-icon">👨‍🍳</span> Instructions</h3>
+          <ol class="instructions-list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2025 DormDelights. Made with ❤️ for students.</p>
+    </div>
+  </footer>
+
+  <nav class="mobile-bottom-nav">
+    <a href="index.html" class="mobile-nav-item" data-page="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      Home
+    </a>
+    <a href="recipes.html" class="mobile-nav-item" data-page="recipes.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+      Recipes
+    </a>
+    <a href="add.html" class="mobile-nav-item" data-page="add.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      Add
+    </a>
+    <a href="make.html" class="mobile-nav-item active" data-page="make.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+      Make
+    </a>
+    <a href="login.html" class="mobile-nav-item" data-page="login.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      Login
+    </a>
+  </nav>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
